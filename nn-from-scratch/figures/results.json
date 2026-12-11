@@ -1,0 +1,52 @@
+{
+  "main_model": {
+    "layers": "Sequential(Linear(64->128, init=he), ReLU, Linear(128->64, init=he), ReLU, Linear(64->10, init=he))",
+    "test_accuracy": 0.9694,
+    "final_train_acc": 1.0,
+    "final_val_acc": 0.961
+  },
+  "optimizers": {
+    "SGD, lr 0.05": {
+      "val_loss_epoch1": 0.793,
+      "val_loss_epoch5": 0.277,
+      "best_val_loss": 0.181
+    },
+    "SGD + momentum 0.9, lr 0.05": {
+      "val_loss_epoch1": 0.418,
+      "val_loss_epoch5": 0.298,
+      "best_val_loss": 0.292
+    },
+    "SGD + momentum 0.9, lr 0.005": {
+      "val_loss_epoch1": 0.956,
+      "val_loss_epoch5": 0.288,
+      "best_val_loss": 0.185
+    },
+    "Adam, lr 0.001": {
+      "val_loss_epoch1": 1.007,
+      "val_loss_epoch5": 0.235,
+      "best_val_loss": 0.156
+    }
+  },
+  "vanishing_gradients": {
+    "Sigmoid + small random init (0.01)": {
+      "grad_norm_first_layer": "8.8e-11",
+      "grad_norm_last_layer": "2.0e-01",
+      "val_acc_after_15_epochs": 0.1
+    },
+    "Sigmoid + Xavier init": {
+      "grad_norm_first_layer": "2.0e-04",
+      "grad_norm_last_layer": "6.2e-01",
+      "val_acc_after_15_epochs": 0.37
+    },
+    "ReLU + He init": {
+      "grad_norm_first_layer": "1.2e+00",
+      "grad_norm_last_layer": "2.3e+00",
+      "val_acc_after_15_epochs": 0.953
+    }
+  },
+  "most_confused": [
+    "4 read as 8: 2",
+    "9 read as 5: 1",
+    "9 read as 3: 1"
+  ]
+}
